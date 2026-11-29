@@ -3,6 +3,8 @@
 - `author`: Pokefan531
 - `date`: 2026/11/16
 - `handheld`: GBA AGB-001 (40 pin revision)
+- `board revision`: AGB-CPU-02
+- `display manufacturer`: Sharp (likely; further verification needed)
 
 ## Screen
 - `screen protector / touchscreen overlay`: yes (not removed)

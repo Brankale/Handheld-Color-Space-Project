@@ -3,6 +3,8 @@
 - `author`: Pokéfan531
 - `date`: 2025/11/04
 - `handheld`: GBA AGB-001 (40 pin revision)
+- `board revision`: AGB-CPU-02
+- `display manufacturer`: Sharp (likely; further verification needed)
 
 ## Meters
 - `name`: X-Rite ColorMunki Photo
