@@ -12,7 +12,7 @@
 
 ## Introduction
 
-Online sources sometimes disagree about which **Game Boy Advance AGB-001 displays were made by Sharp or Panasonic**. This article compares those sources to identify characteristics that can help assign display measurements to either supplier. Replacement displays are outside its scope.
+Online information about **Sharp and Panasonic displays in the Game Boy Advance AGB-001** is fragmented, making the overall picture unclear. This article brings those sources together to identify characteristics that can help assign display measurements to either supplier. Replacement displays are outside its scope.
 
 For example, **40-pin = Sharp and 32-pin = Panasonic** is a claim to verify, not an assumed rule.
 
