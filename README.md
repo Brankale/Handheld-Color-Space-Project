@@ -106,7 +106,7 @@ Detailed notes about individual consoles and their screen measurements are avail
          <td>Sharp (<a href="https://www.nintendo.com/en-gb/Hardware/Nintendo-History/Game-Boy-Color/Game-Boy-Color-627137.html" target="_blank" rel="noopener noreferrer">link</a>)</td>
       </tr>
       <tr>
-         <td align="center">🟡🕐</td>
+         <td align="center">🔵🕐</td>
          <td rowspan="2" align="left"><code>Game Boy Advance</code></td>
          <td><code>AGB-001</code><br>40 pin revision<br><a href="https://consolemods.org/wiki/GBA:Game_Boy_Advance_Model_Differences" target="_blank" rel="noopener noreferrer">[1]</a> <a href="https://www.reddit.com/r/GameboyAdvance/comments/1gwz8kj/gba_vs_gba_color_difference_follow_up_post/" target="_blank" rel="noopener noreferrer">[2]</a></td>
          <td rowspan="2">Reflective</td>
