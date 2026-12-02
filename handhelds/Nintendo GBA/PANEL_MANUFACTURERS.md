@@ -43,18 +43,29 @@ The FAQ is **Low reliability for manufacturer identification**: it supplies no p
 
 ### Screen appearance and colour reproduction
 
-The same game can look light and washed out on one GBA, but darker on another. Reports often associate **lighter screens with Sharp and darker screens with Panasonic**, though these supplier identifications remain **Unverified**. The useful question is what changes in the picture, rather than which screen looks "better".
+The photos below compare three GBAs running *Pokémon Blue*. This is the only photographed comparison of these three GBA variants we found online. The Toys"R"Us Midnight Blue looks noticeably darker than the Glacier. The Indigo is harder to judge from the photos, but the author describes it as darker and more vibrant than the Glacier too.
 
-Start with how light or dark the shades between black and white appear. This response is described by **gamma**: for the same image, higher gamma makes these shades darker, while lower gamma makes them lighter. This is separate from a yellowish tint or differences in the screen's basic red, green and blue colours, called its **primaries**.
+| Gameplay: Midnight Blue | Gameplay: Glacier |
+|---|---|
+| <img src="./res/gba-comparison/gba-midnight-blue.jpg" alt="Midnight Blue GBA showing gameplay" width="280"> | <img src="./res/gba-comparison/gba-glacier.jpg" alt="Glacier GBA showing gameplay" width="280"> |
+| **Title screen: Midnight Blue and Glacier** | **Title screen: Indigo and Midnight Blue** |
+| <img src="./res/gba-comparison/gba-midnight-blue-vs-glacier.jpg" alt="Midnight Blue and Glacier GBAs showing the title screen" width="280"> | <img src="./res/gba-comparison/gba-indigo-vs-midnight-blue.jpg" alt="Indigo and Midnight Blue GBAs showing the title screen" width="280"> |
 
-Assuming Sharp has brighter colors (lower gamma) and Panasonic has darker colors (higher gamma), game palettes optimized for Sharp or Panasonic displays, can look too light or too dark on the other. This is a possible explanation for differing impressions about screen quality, **not evidence that a particular game was optimized for Sharp or Panasonic**.
+**Bonus:** The Glacier alongside a Game Boy Color. DanielsDraven found the Indigo closer to the Game Boy Color in colour vibrancy.
 
-For example, choosing lighter shades to compensate for a darker screen can make the picture look washed out on a lighter screen. The reverse mismatch can hide details in dark areas.
+<img src="./res/gba-comparison/gbc-vs-gba-glacier.jpg" alt="Game Boy Color and Glacier GBA showing the title screen" width="280">
 
-The examples below isolate this effect using hypothetical gamma values of **2.4 and 1.8**, with the same [measured GBA primaries and white point](./%5B2026-11-16%5D%5BPokefan531%5D/measurements/gba-middle.ods). Only gamma changes; these are illustrations, not reproductions of Sharp or Panasonic consoles.
+*Photographs by DanielsDraven, from Reddit post "GBA vs GBA color difference - follow up post" ([R8](#r8)).*
 
-| Matched reference:<br>game/display 2.4/2.4 or 1.8/1.8 | Lighter midtones:<br>game/display 2.4/1.8 | Darker midtones:<br>game/display 1.8/2.4|
+The photos show that the same game can look different across GBA screens, but they do not identify the panels. Panasonic joined Sharp as a second supplier ([R1](#r1)), yet the comparison does not tell us when darker screens first appeared or who made them. Nintendo may also have ordered several panel variants from both suppliers to broadly similar specifications, but that remains unverified.
+
+Gamma is one way two screens can render the same frame differently: a higher gamma darkens the shades between black and white. In a gamma-only comparison, a Panasonic panel would therefore show darker midtones if its gamma were higher than the Sharp panel's.
+
+A palette tuned for one gamma can therefore look lighter or darker when displayed at another. The simulation below uses **1.8** for Sharp and **2.4** for Panasonic as illustrative values, not measured specifications. Each pair is written as **game target gamma / display gamma**. For example, **Panasonic &rarr; Sharp (2.4/1.8)** means a palette intended for gamma 2.4 is displayed at gamma 1.8, making it look lighter than the matched reference. Reversing the pairing makes it look darker. Neither result makes one panel better than the other, and the examples do not imply that any game targeted either supplier.
+
+| Matched reference | Lighter image | Darker image |
 |---|---|---|
+| Sharp &rarr; Sharp (1.8/1.8)<br>Panasonic &rarr; Panasonic (2.4/2.4) | Panasonic &rarr; Sharp (2.4/1.8) | Sharp &rarr; Panasonic (1.8/2.4) |
 | ![Matched game image 01](./res/gamma_comparison/01-matched.png) | ![Lighter game image 01](./res/gamma_comparison/01-lighter.png) | ![Darker game image 01](./res/gamma_comparison/01-darker.png) |
 | ![Matched game image 02](./res/gamma_comparison/02-matched.png) | ![Lighter game image 02](./res/gamma_comparison/02-lighter.png) | ![Darker game image 02](./res/gamma_comparison/02-darker.png) |
 | ![Matched game image 03](./res/gamma_comparison/03-matched.png) | ![Lighter game image 03](./res/gamma_comparison/03-lighter.png) | ![Darker game image 03](./res/gamma_comparison/03-darker.png) |
@@ -64,13 +75,10 @@ The examples below isolate this effect using hypothetical gamma values of **2.4 
 | ![Matched game image 07](./res/gamma_comparison/07-matched.png) | ![Lighter game image 07](./res/gamma_comparison/07-lighter.png) | ![Darker game image 07](./res/gamma_comparison/07-darker.png) |
 | ![Matched game image 08](./res/gamma_comparison/08-matched.png) | ![Lighter game image 08](./res/gamma_comparison/08-lighter.png) | ![Darker game image 08](./res/gamma_comparison/08-darker.png) |
 
-#### What the comparisons show
+The online reports below do not establish a general rule by supplier:
 
-- **r1ggles** ([R7](#r7)) reports comparing more than twenty systems, with clearer, brighter 40-pin screens and darker, warmer 32-pin screens. He also reports different responses when rotating them against a polarized LCD, suggesting different polarizers. The [archived comparison photo](https://web.archive.org/web/20230803025546id_/https://cdn.discordapp.com/attachments/246604458744610816/1129172352031264808/20230713_235730.jpg) shows an apparently darker, beige-brown screen on the left and a lighter, grey-green screen on the right. Different angles and reflections, with no visible test content, prevent a gamma or colour-reproduction comparison. The photo does not identify either supplier. Retrogameboards ([R6](#r6)) quotes this account, rather than independently confirming it.
-- **The three-unit Reddit comparison** ([R8](#r8)) describes Glacier and Indigo as washed out, and the **opaque Midnight Blue Toys"R"Us unit** as darker and more vibrant, using the Pokemon Blue logo as an example. Midnight Blue and Indigo are different units. This is **Low-reliability evidence of visual variation**, not a measured gamma difference or supplier identification; ageing, adjustment and viewing conditions are uncontrolled.
-- **Libretro** ([R9](#r9), post 279) reports variation in gamma and white balance, even within an attributed manufacturer/type, and gamma reaching about **4.0 under overhead illumination** on screens attributed to Panasonic. These are **Medium-reliability sample reports**, not fixed properties of all Panasonic screens. Post 328 also describes darker gamma and different primaries on an attributed Panasonic **AGS-001**; that SP comparison cannot establish an AGB-001 gamut.
-
-Illumination, viewing angle, polarizers, ageing and display adjustment can all affect these observations. The local [AGB-001 measurement report](./%5B2026-11-16%5D%5BPokefan531%5D/measurements/README.md) records a 40-pin CPU-02 unit, a ColorMunki Photo and a screen protector left in place. Its Sharp attribution is only **probable**. The available evidence therefore does not yet separate supplier-specific colour spaces from differences between samples and measurement conditions.
+- **r1ggles ([R7](#r7)).** Across more than twenty systems, the 40-pin screens appeared clearer and lighter, the 32-pin screens darker and warmer. The screens also responded differently to polarized light. The [archived photo](https://web.archive.org/web/20230803025546id_/https://cdn.discordapp.com/attachments/246604458744610816/1129172352031264808/20230713_235730.jpg) does not isolate gamma or identify the suppliers. Retrogameboards ([R6](#r6)) repeats the same account.
+- **Reddit ([R8](#r8)).** DanielsDraven describes the Glacier as washed out compared with the Indigo, whose darker, more vibrant colours resembled those of the author's Game Boy Color. Indigo and Glacier were both launch colours, yet these two samples did not look alike. The comparison was uncontrolled and neither panel's supplier was identified.
 
 
 ## Board revisions and connectors
@@ -89,11 +97,11 @@ Applied to the Reddit comparison introduced above ([R8](#r8)):
 
 | Reported console | Reported marking | Interpretation if accurate and original |
 |---|---|---|
-| Indigo, washed-out appearance | `02 3-2` | CPU-02 motherboard, expected 40-pin connection |
-| Glacier, washed-out appearance | `02 4-2` | CPU-02 motherboard, expected 40-pin connection |
-| Midnight Blue Toys"R"Us, more vibrant/darker appearance | Not supplied | Board revision and connector type unknown |
+| Indigo, darker and more vibrant than Glacier | `02 3-2` | CPU-02 motherboard, 40-pin connection |
+| Glacier, washed out compared with Indigo | `02 4-2` | CPU-02 motherboard, 40-pin connection |
+| Midnight Blue Toys"R"Us, darker appearance | Not supplied | Board revision and connector type unknown |
 
-The shared `02` identifies the same reported motherboard revision for the **two washed-out units**; `3-2` and `4-2` are additional board number pairs, **not established manufacture dates or panel-supplier codes**. The visibly different Midnight Blue unit has no reported marking. Consequently, this account demonstrates neither a difference within the same connector category nor a 40-pin versus 32-pin difference. It does not establish any of the three panel manufacturers.
+The shared `02` indicates the same reported motherboard revision. If the reported markings are accurate and the hardware is original, the Indigo and Glacier show that two 40-pin units can look different. This weakens the case for assigning suppliers by connector type based on appearance alone, but it does not show that the panels came from different suppliers.
 
 The separately photographed Toys"R"Us serial discussed later is not established as belonging to the Reddit unit; its serial or estimated revision must not be transferred to this comparison.
 
@@ -247,7 +255,7 @@ The sales figures therefore **do not validate the earlier Week 40 estimate**. A 
 - **CPU-01 through CPU-04 / 40-pin and CPU-10 / 32-pin** are supported hardware associations in the inspected records. **40-pin = exclusively Sharp and 32-pin = exclusively Panasonic are not established.**
 - According to the GameFAQs FAQ ([R2](#r2)), **Black and Orange units had Matsushita/Panasonic displays**, with other colours sometimes receiving them too. This supplier attribution has not been independently verified.
 - Reports suggest optical and colour differences between units, but **no controlled comparison of supplier-verified Sharp and Panasonic AGB-001 panels establishes manufacturer-specific colours or all existing supplier/connector combinations**.
-- The Reddit comparison reports **CPU-02 markings for the washed-out Indigo and Glacier units**. The more vibrant Midnight Blue Toys"R"Us unit has no reported board marking, so its connector category and supplier remain unknown.
+- DanielsDraven reports **CPU-02 markings for both Indigo and Glacier**, with Glacier looking washed out next to Indigo despite their expected shared 40-pin connector. The Midnight Blue unit's connector type is unknown, and none of the three panel suppliers was identified.
 - Regional shell names, serials and sample dates provide context, not a dependable way to identify a panel supplier.
 - Nintendo records **18.16 million cumulative units through March 2002**; regional serial increments allow only conditional consistency checks, not a confirmed production counter or Panasonic share.
 
@@ -261,24 +269,29 @@ This recap separates **assembly observations**, **retail events**, and **source 
 |---|---|---|
 | W06-W10/2001 (5 February-5 March) | CPU-01 / 40-pin samples | First and last observations, not production boundaries |
 | W11-W30/2001 (12 March-23 July) | CPU-02 / 40-pin samples | Same limitation |
-| 21 March 2001 | Japanese AGB-001 launch | Nintendo retail date |
+| 21 March 2001 | Japanese AGB-001 launch: Milky Blue (Glacier), White (Arctic) and Violet (Indigo) | Nintendo retail date |
+| 27 April 2001 | Japanese Milky Pink (Fuchsia) launch | Nintendo retail date |
+| 11 June 2001 | North American AGB-001 launch | Nintendo announcement reported by [GameSpot](https://www.gamespot.com/articles/nintendo-announces-north-american-gba-launch-details/1100-2693383/) |
+| 22 June 2001 | European AGB-001 launch | Contemporary reporting by [Eurogamer](https://www.eurogamer.net/article-30377) |
 | 3 August 2001 | NWR reports Panasonic samples already shipped | Report date; sample shipment happened by then, retail start unknown |
 | 4 October 2001 | Japanese translucent Midnight Blue | Secondary-source date; not the opaque North American edition |
 | W49/2001-W08/2002 (3 December-18 February) | CPU-03 / 40-pin samples | Observation span |
-| 14 December 2001 | Japanese Black and Orange launch | Does not identify their panels |
+| 14 December 2001 | Japanese Black and Orange (Spice) launch | Does not identify their panels |
 | W08/2002-W02/2003 (18 February-6 January) | Observed Black/Spice units | Context for the FAQ claim, not a Panasonic-use period |
 | 31 March 2002 | NWR forecast deadline: ~5% Panasonic | Target, not verified achieved shipments |
 | 31 March 2002 | Nintendo: 18.16 million cumulative consolidated hardware sales | Actual reported total, not 24-25 million; no supplier breakdown or serial mapping |
 | April 2002, uncertain | Retrogameboards recollection of European Black launch | Unverified recollection; no exact day or confirmed supplier change |
 | W27/2002 (week starting 1 July) | CPU-04 / 40-pin Spice sample | One observed week, not two dated samples |
 | W32/2002-W41/2003 (5 August-6 October) | CPU-10 / 32-pin samples | Observation span; not proof of the first or last manufactured unit |
-| 27 September 2002 | Japanese Gold and Silver launch | Nintendo retail date |
+| 27 September 2002 | Japanese Gold and Silver (Platinum) launch | Nintendo retail date |
 | 27 March 2003 | GameFAQs listed update | Does not date the onset or duration of its supplier claim |
 | Unknown | Opaque North American Toys"R"Us edition | No confirmed assembly/retail date or board/panel identity |
 
 ### Timeline
 
-**Connector and board bars connect the earliest and latest sampled weeks only**; gaps are not evidence of uninterrupted production. CPU-04 is a point because there is only one sampled week. The NWR bar links a report to its forecast deadline, not a confirmed Panasonic commercialization interval.
+Official Japanese colour release dates are from Nintendo ([R5](#r5)). Names in parentheses are North American colour names listed by [Consolevariations](https://consolevariations.com/database/game-boy-advance), except Spice, a catalogue name for the Japanese Orange. The translucent Midnight Blue date is from a secondary source ([R13](#r13)).
+
+**Connector and board bars connect the earliest and latest sampled weeks only**; gaps are not evidence of uninterrupted production. The NWR bar links a report to its forecast deadline, not a confirmed Panasonic commercialization interval.
 
 The GameFAQs context bar covers the observed Black/Spice samples, **not verified Panasonic screens**. The Retrogameboards bar represents the whole recalled month, using its month boundaries solely to visualize uncertainty. It is not a confirmed retail or supplier event. No Sharp/Panasonic assignment is made to either connector bar.
 
@@ -289,10 +302,14 @@ gantt
     dateFormat YYYY-MM-DD
     axisFormat %m/%Y
     section Retail events
-    Japan launch                         :milestone, 2001-03-21, 0d
-    JP translucent blue - secondary date :milestone, 2001-10-04, 0d
-    Black and Orange launch JP           :milestone, 2001-12-14, 0d
-    Gold and Silver launch JP            :milestone, 2002-09-27, 0d
+    21 Mar - Japan launch                           :milestone, 2001-03-21, 0d
+    21 Mar - Milky Blue (Glacier), White (Arctic), Violet (Indigo) [JP]                           :milestone, 2001-03-21, 0d
+    27 Apr - Milky Pink (Fuchsia) [JP]         :milestone, 2001-04-27, 0d
+    11 Jun - North America launch                             :milestone, 2001-06-11, 0d
+    22 Jun - Europe launch                                    :milestone, 2001-06-22, 0d
+    Midnight Blue (translucent, Japan) :milestone, 2001-10-04, 0d
+    14 Dec - Black and Orange (Spice) [JP]     :milestone, 2001-12-14, 0d
+    27 Sep - Gold and Silver (Platinum) [JP]  :milestone, 2002-09-27, 0d
     section Connector - observed spans
     40 pin - CPU-01 to 04 samples         :2001-02-05, 2002-07-01
     32 pin - CPU-10 samples               :2002-08-05, 2003-10-06
@@ -310,40 +327,6 @@ gantt
     GameFAQs - listed update             :milestone, 2003-03-27, 0d
 ```
 
-<details>
-<summary>Editable Mermaid source</summary>
-
-Copy this into a Mermaid editor or a fenced `mermaid` block. When editing, keep both copies synchronized.
-
-```text
-%%{init: {"gantt": {"leftPadding": 330, "fontSize": 13}}}%%
-gantt
-    title GBA AGB-001 - evidence and chronological recap
-    dateFormat YYYY-MM-DD
-    axisFormat %m/%Y
-    section Retail events
-    Japan launch                         :milestone, 2001-03-21, 0d
-    JP translucent blue - secondary date :milestone, 2001-10-04, 0d
-    Black and Orange launch JP           :milestone, 2001-12-14, 0d
-    Gold and Silver launch JP            :milestone, 2002-09-27, 0d
-    section Connector - observed spans
-    40 pin - CPU-01 to 04 samples         :2001-02-05, 2002-07-01
-    32 pin - CPU-10 samples               :2002-08-05, 2003-10-06
-    section Boards - observed assembly
-    CPU-01                              :2001-02-05, 2001-03-05
-    CPU-02                              :2001-03-12, 2001-07-23
-    CPU-03                              :2001-12-03, 2002-02-18
-    CPU-04 - one sample                  :milestone, 2002-07-01, 0d
-    CPU-10                              :2002-08-05, 2003-10-06
-    section Supplier reporting and context
-    NWR - samples already shipped        :milestone, 2001-08-03, 0d
-    NWR - forecast to ~5% by FY end       :2001-08-03, 2002-03-31
-    GameFAQs - Black and Orange samples  :2002-02-18, 2003-01-06
-    Retrogameboards - Apr recall uncertain :2002-04-01, 2002-05-01
-    GameFAQs - listed update             :milestone, 2003-03-27, 0d
-```
-
-</details>
 
 ## References
 
@@ -358,8 +341,7 @@ Ratings concern the **specific use listed below**, not the website as a whole. R
 | <a id="r5"></a>R5 | [Nintendo Japan: GBA hardware and colour releases](https://www.nintendo.co.jp/n08/hardware/gba/) | **High:** primary Japanese retail dates and product codes; not a worldwide release calendar or supplier record. |
 | <a id="r6"></a>R6 | [Retrogameboards: 40-pin LCD reflectivity discussion](https://www.retrogameboards.com/t/game-boy-advance-with-40-pin-lcd-display-cable-has-more-reflective-viewable-display/2935) | **Low:** visual/polarizer reports and quoted comparisons, without controlled colourimetry or supplier identification. |
 | <a id="r7"></a>R7 | [Reddit: Why was the original model GBA's screen so dark?](https://www.reddit.com/r/Gameboy/comments/15g7c71/), [archived comparison photo](https://web.archive.org/web/20230803025546id_/https://cdn.discordapp.com/attachments/246604458744610816/1129172352031264808/20230713_235730.jpg) | **Low:** contributor-supplied thread text and r1ggles account quoted by R6; not independent corroboration. The archived photo has uncontrolled viewing angles/reflections and no visible test content. No measured supplier identification; proposed optical causes remain **Unverified**. |
-| <a id="r8"></a>R8 | [Reddit: GBA vs GBA colour difference, follow-up](https://www.reddit.com/r/GameboyAdvance/comments/1gwz8kj/gba_vs_gba_color_difference_follow_up_post/) | **Low:** contributor-supplied text and clarification distinguishing three GBA units, without accompanying photographs or controlled measurements. Indigo and Glacier are reported washed-out with `02` markings; the more vibrant Midnight Blue has no reported marking. Direct retrieval and supplier attribution remain **Unverified**. |
-| <a id="r9"></a>R9 | [Libretro: Real GBA and DS Phat colors](https://forums.libretro.com/t/real-gba-and-ds-phat-colors/1540), especially [post 244](https://forums.libretro.com/t/real-gba-and-ds-phat-colors/1540/244), [279](https://forums.libretro.com/t/real-gba-and-ds-phat-colors/1540/279) and [328](https://forums.libretro.com/t/real-gba-and-ds-phat-colors/1540/328) | **Medium:** first-hand sample/measurement reports with geometry limitations. **Unverified:** manufacturer attribution and generalization to all 32-pin AGB-001 panels. SP results cannot substitute for an AGB-001 comparison. |
+| <a id="r8"></a>R8 | [Reddit: GBA vs GBA colour difference, follow-up](https://www.reddit.com/r/GameboyAdvance/comments/1gwz8kj/gba_vs_gba_color_difference_follow_up_post/) | **Low:** photographs and comments by DanielsDraven, without controlled measurements or confirmed supplier. Glacier is reported to look washed out next to Indigo. Both units have reported `02` markings. |
 | <a id="r10"></a>R10 | [Nathan Dickman: identifying 40-pin or 32-pin AGB-001](https://www.nathandickman.com/40-pin-or-32-pin-game-boy-advance-agb-001-screen-type-how-to-tell/) | **Medium:** illustrated board-marking rule corroborated by Gekkio photographs; no supplier identification. |
 | <a id="r11"></a>R11 | [God of Gaming: difference between 32-pin and 40-pin](https://godofgamingshop.com/blogs/news/difference-between-32-pin-40-pin), July 2018 | **Medium:** corroborates the marking rule for choosing mod adapters; not evidence about factory LCD colour or suppliers. |
 | <a id="r12"></a>R12 | [Nintendo Online Magazine, December 2001: Midnight Blue](https://web.archive.org/web/20030215092746id_/http://www.nintendo.co.jp/nom/0112/catalog/hard/gba/gba_14.html) | **High:** archived primary description of the translucent Japanese Toys"R"Us edition. Does not provide its exact release day; Shift-JIS encoding. |
