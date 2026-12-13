@@ -98,7 +98,7 @@ Detailed notes about individual consoles and their screen measurements are avail
          <td>Transmissive</td>
       </tr>
       <tr>
-         <td align="center">🔵🕐</td>
+         <td align="center">🔵</td>
          <td align="left"><code>Game Boy Color</code></td>
          <td><code>CGB-001</code></td>
          <td>Reflective</td>
@@ -106,7 +106,7 @@ Detailed notes about individual consoles and their screen measurements are avail
          <td>Sharp (<a href="https://www.nintendo.com/en-gb/Hardware/Nintendo-History/Game-Boy-Color/Game-Boy-Color-627137.html" target="_blank" rel="noopener noreferrer">link</a>)</td>
       </tr>
       <tr>
-         <td align="center">🔵🕐</td>
+         <td align="center">🔵</td>
          <td rowspan="2" align="left"><code>Game Boy Advance</code></td>
          <td><code>AGB-001</code><br>40 pin revision<br><a href="https://consolemods.org/wiki/GBA:Game_Boy_Advance_Model_Differences" target="_blank" rel="noopener noreferrer">[1]</a> <a href="https://www.reddit.com/r/GameboyAdvance/comments/1gwz8kj/gba_vs_gba_color_difference_follow_up_post/" target="_blank" rel="noopener noreferrer">[2]</a></td>
          <td rowspan="2">Reflective</td>
@@ -118,7 +118,7 @@ Detailed notes about individual consoles and their screen measurements are avail
          <td><code>AGB-001</code><br>32 pin revision<br><a href="https://consolemods.org/wiki/GBA:Game_Boy_Advance_Model_Differences" target="_blank" rel="noopener noreferrer">[1]</a> <a href="https://www.reddit.com/r/GameboyAdvance/comments/1gwz8kj/gba_vs_gba_color_difference_follow_up_post/" target="_blank" rel="noopener noreferrer">[2]</a></td>
       </tr>
       <tr>
-         <td align="center">🔵🕐</td>
+         <td align="center">🔵</td>
          <td rowspan="2" align="left"><code>Game Boy Advance SP</code></td>
          <td><code>AGS-001</code></td>
          <td>Reflective</td>
@@ -126,14 +126,14 @@ Detailed notes about individual consoles and their screen measurements are avail
          <td>?</td>
       </tr>
       <tr>
-         <td align="center">🔵</td>
+         <td align="center">🟡</td>
          <td><code>AGS-101</code></td>
          <td>Transmissive</td>
          <td>5-bit</td>
          <td>likely Sharp, based on the <a href="https://iceboy.a-singer.de/db/ags_iceboy_2.html" target="_blank" rel="noopener noreferrer">"LQ" panel code prefix</a></td>
       </tr>
       <tr>
-         <td align="center">🔵</td>
+         <td align="center">🟡</td>
          <td align="left"><code>Game Boy Micro</code></td>
          <td><code>OXY-001</code></td>
          <td>Transmissive</td>
@@ -149,11 +149,11 @@ Detailed notes about individual consoles and their screen measurements are avail
          <td rowspan="2">?</td>
       </tr>
       <tr>
-         <td align="center">🔵</td>
+         <td align="center">🟡</td>
          <td>Transmissive</td>
       </tr>
       <tr>
-         <td align="center">🔵</td>
+         <td align="center">🟡</td>
          <td align="left"><code>DS Lite</code></td>
          <td><code>USG-001</code></td>
          <td>Transmissive</td>
@@ -237,7 +237,7 @@ Detailed notes about individual consoles and their screen measurements are avail
          <td>?</td>
       </tr>
       <tr>
-         <td align="center">🕐</td>
+         <td align="center">🟡</td>
          <td align="left"><code>Switch</code></td>
          <td><code>HAC-001</code><br><code>HAC-001(-01)</code></td>
          <td>Transmissive</td>
@@ -253,10 +253,10 @@ Detailed notes about individual consoles and their screen measurements are avail
          <td>?</td>
       </tr>
       <tr>
-         <td align="center">🕐</td>
+         <td align="center">🟡</td>
          <td align="left"><code>Switch OLED</code></td>
          <td><code>HEG-001</code></td>
-         <td>Emissive</td>
+         <t🟡d>Emissive</td>
          <td>8-bit</td>
          <td>?</td>
       </tr>
@@ -274,7 +274,7 @@ Detailed notes about individual consoles and their screen measurements are avail
 
 | Status | Sony Handheld  | Console code(s) | Display Type | Bit Depth | Known Panel Manufacturers |
 | :-------------: | ------------- | :-------------: | :-------------: | :-------------: | :-------------: |
-| 🔵🕐 | `PSP Phat` | `PSP-1000` | Transmissive | 8-bit | ? |
+| 🟡 | `PSP Phat` | `PSP-1000` | Transmissive | 8-bit | ? |
 | 🔴 | `PSP Slim` | `PSP-2000` | Transmissive | 8-bit | ? |
 | 🔴 | `PSP Brite` | `PSP-3000` | Transmissive | 8-bit | ? |
 | 🔴 | `PSP Go` | `PSP-N1000` | Transmissive | 8-bit | ? |
