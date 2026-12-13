@@ -1,9 +1,46 @@
 # Index
 
+- [Shader processing pipeline](#shader-processing-pipeline)
 - [Colorspace conversion Math](https://github.com/Brankale/Handheld-Color-Space-Project/blob/main/README.md#colorspace-conversion-math)
    - [Calculate RGB => CIE XYZ conversion matrix](https://github.com/Brankale/Handheld-Color-Space-Project/blob/main/README.md#calculate-rgb--cie-xyz-conversion-matrix)
    - [Calculate the Chromatic Adaptation Transform (CAT) Matrix](https://github.com/Brankale/Handheld-Color-Space-Project/blob/main/README.md#calculate-the-chromatic-adaptation-transform-cat-matrix)
  
+
+# Shader processing pipeline
+
+```mermaid
+flowchart TD
+    raw["Raw RGB (encoded input)"] -->|"Source EOTF"| linear["1. Linear RGB (source)"]
+    linear -->|"Source RGB to XYZ"| xyz["2. CIE XYZ tristimulus values"]
+    xyz -->|"Add measured black XYZ"| withBlack["3. CIE XYZ including black level"]
+    withBlack --> mode{"4. D65 chromatic adaptation?"}
+    mode --> full["Full: CIECAT16"]
+    mode --> off["OFF: Keep XYZ unchanged"]
+    mode --> partial["Partial: CIECAM16"]
+    full --> outputXYZ
+    off --> outputXYZ["CIE XYZ for output conversion"]
+    partial --> outputXYZ
+    outputXYZ -->|"XYZ to framebuffer RGB"| outputLinear["5. Linear RGB (destination)"]
+    outputLinear -->|"Framebuffer OETF"| output["6. Encoded RGB for the destination framebuffer"]
+```
+
+1. **Decode the source RGB:** Apply the source EOTF to convert encoded RGB values to linear RGB.
+2. **Convert linear RGB to CIE XYZ:** Use the source display's color characteristics to determine the corresponding CIE XYZ tristimulus values. These values identify a color independently of the display's color space.
+3. **Add the measured black level:** Add the source display's measured black XYZ. For a transmissive LCD, this accounts for backlight leakage when displaying black. For a reflective LCD, it accounts for the light the panel still reflects when displaying black under the specified illuminant.
+4. **Optionally white-balance toward D65:** Use CIECAT16 for full adaptation or CIECAM16 for partial adaptation. Shifting the white point reduces fidelity to the original display, but it can make the image look more pleasing or reduce the panel-to-panel color casts of the "screen lottery." With adaptation off, XYZ is unchanged.
+5. **Convert CIE XYZ to destination linear RGB:** Express the XYZ values as linear RGB in the color space the framebuffer is interpreted in, rather than the monitor's color space.
+6. **Encode the destination RGB:** Apply the framebuffer's encoding curve (labeled OETF in the diagram) to get the RGB values the shader writes.
+
+> [!NOTE]
+> **INFO: Transfer functions.** In this pipeline:
+> - **EOTF (electro-optical transfer function):** Raw/Encoded RGB → linear RGB.
+> - **OETF (opto-electronic transfer function):** Linear RGB → raw/encoded RGB.
+>
+> You may see these curves called **transfer functions**, **gamma curves** (or just **gamma**), or **tone response curves (TRCs)**. These terms overlap but aren't exact synonyms: *transfer function* doesn't specify a direction, *gamma* strictly refers to the exponent of a power-law curve, and *TRC* is common in color profiles, where it typically describes the decoding curve.
+
+> [!IMPORTANT]
+> **Match the framebuffer, not the monitor.** The shader must target the color space of the framebuffer, not the color space of the destination monitor. For example, on macOS, the framebuffer is interpreted as sRGB (whether it uses the sRGB gamma curve or gamma 2.2 still needs to be verified), even if the display targets the Display P3 color space. This is very important because targeting the wrong framebuffer color space will produce wrong colors.
+
 
 # Spectral Power Distribution (SPD)
 
