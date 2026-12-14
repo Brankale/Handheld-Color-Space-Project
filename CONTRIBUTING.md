@@ -9,7 +9,7 @@
   - [Recommendations by display type](#recommendations-by-display-type)
 - [Do the measurements](#do-the-measurements)
    - [Introduction](#introduction)
-   - [Measurements guide for emissive displays](#measurements-guide-for-emissive-displays)
+   - [Measurements guide for emissive and transmissive displays](#measurements-guide-for-emissive-and-transmissive-displays)
   - [Measurements guide for reflective displays](#measurements-guide-for-reflective-displays)
    - [Measurements report (template)](#measurements-report-template)
 - [Measurements Validation](#measurements-validation)
@@ -140,7 +140,7 @@ GameBoy Advance SP AGS-??? by Pica200 ([libretro post link](https://forums.libre
 
 GameBoy Advance SP AGS-001 by mckimiaklopa ([libretro post link](https://forums.libretro.com/t/real-gba-and-ds-phat-colors/1540/271))
 
-## Measurements guide for emissive displays
+## Measurements guide for emissive and transmissive displays
 
 ### Environment setup
 
@@ -262,21 +262,22 @@ Reading	X	Y	Z	L*	a*	b*	380.000	383.333	386.667	390.000	393.333	396.667	400.000	.
 
 
 ### What to measure
-To reproduce the color space of a reflective display, use one of the following presets according to the desired compromise between fidelity and measurement time.
+Use the Complete preset as the first choice for reproducing the color space of a reflective display. The Standard preset is suitable for some consoles, as noted below.
 
 > [!WARNING]
 > Saving the spectral reflectance data for every patch is essential (with `spotread`, the `-s` flag automatically includes all sampled wavelengths in each patch reading). Do not rely only on the XYZ values reported by the software. See [Spectral reflectance and XYZ calculation](#spectral-reflectance-and-xyz-calculation) for the reason.
 
-| Level | Measurements | Patches | Result and limitations |
-| ------------- | ------------- | :-------------: | ------------- |
-| ⭐ **Complete** (**Recommended**) | Spectral reflectance for the full Red, Green, Blue, Yellow, Cyan, Magenta and Greyscale ramps. | 7N = 224 | Directly measures every required response curve. The secondary ramps also enable validation tests that cannot be performed using only peak secondary measurements. |
-| 🟡 **Bare minimum** | Spectral reflectance for the full Red, Green, Blue and Greyscale ramps followed by the pairs Black → Yellow, Black → Cyan and Black → Magenta. Do not omit the intervening Black readings (*). | 4N + 6 = 134 | Measures the primary gamma curves and records the peak values of the secondary colors, but does not include secondary ramps for validation. The greyscale ramp serves as a reference and can help reconstruct damaged ramps, typically in the darker swatches of the blue ramp. |
-| 🔴 **Insufficient** | Spectral reflectance for the full Greyscale ramp, plus Red, Green, Blue, Yellow, Cyan and Magenta. | N + 6 = 38 | Accurate primary gamma curves are practically impossible to extract. See [XYZ additivity and gamma extraction](#xyz-additivity-and-gamma-extraction). |
+| Level | Measurements (spectral reflectance) | Result and limitations |
+| ------------- | ------------- | ------------- |
+| ⭐ **Complete** (**Recommended**) | <ul><li>Three full primary ramps: Red, Green and Blue.</li><li>Three full secondary ramps: Yellow, Cyan and Magenta.</li><li>Full Greyscale ramp.</li></ul> | Directly measures all response curves. The secondary ramps enable validation that peak secondary measurements alone cannot provide. The Complete preset proved necessary for the Game Boy Color (GBC). |
+| 🟡 **Standard** | <ul><li>Three full primary ramps: Red, Green and Blue.</li><li>Full Greyscale ramp.</li><li>Secondary peak patches only: Yellow, Cyan and Magenta.</li></ul> | Suitable for the Game Boy Advance (GBA) and Game Boy Advance SP (AGS-001), but not for every console. If in doubt, use Complete: it is safer to measure the full secondary ramps than to omit data you may need later. The Greyscale ramp serves as a check on the primary ramps and, if needed, can help reconstruct the gamma response at unreliable points, typically in the darker part of the Blue ramp. |
+| 🔴 **Invalid** | <ul><li>Full Greyscale ramp.</li><li>Peak primary and secondary patches only, without their ramps.</li></ul> | This method did not reliably recover the primary gamma curves. On the Game Boy Color (GBC), measurement noise distorted the estimates, as shown in [XYZ additivity and gamma extraction](#xyz-additivity-and-gamma-extraction). On the Game Boy Advance and Game Boy Advance SP (AGS-001), the estimated curves looked smooth but still completely differed from those measured directly using the primary ramps. |
 
-> [!NOTE]
-> The counts assume a 5-bit signal depth: $N = 2^5 = 32$ levels per full ramp. For a bit depth $b$, use $N = 2^b$.
+> [!IMPORTANT]
+> **Measure as many patches as possible in each required ramp**, ideally every patch. If you sample a ramp partially, always measure both endpoints (Black and the peak color, or Black and White for Greyscale) and list the input levels you measured.
 
-(*) In the reflective workflow tested for this project, a measurement offset accumulates during the session. Measuring Black immediately before White and before each secondary color provides the corresponding offset reference for post-processing. Preserve this exact order in the raw data. This is an empirical correction for the tested instrument and setup, not a substitute for the instrument's calibration procedure.
+> [!IMPORTANT]
+> **Repeat the peak measurements.** For both presets, complete the measurements in the table first. Then measure White and all six color peaks a second time, taking a fresh Black reading immediately before each repeat. This helps correct measurement drift in the tested setup; it does not replace instrument calibration.
 
 
 
