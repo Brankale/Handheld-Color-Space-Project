@@ -10,18 +10,31 @@
 
 ```mermaid
 flowchart TD
-    raw["Raw RGB (encoded input)"] -->|"Source EOTF"| linear["1. Linear RGB (source)"]
-    linear -->|"Source RGB to XYZ"| xyz["2. CIE XYZ tristimulus values"]
-    xyz -->|"Add measured black XYZ"| withBlack["3. CIE XYZ including black level"]
-    withBlack --> mode{"4. D65 chromatic adaptation?"}
-    mode --> full["Full: CIECAT16"]
-    mode --> off["OFF: Keep XYZ unchanged"]
-    mode --> partial["Partial: CIECAM16"]
+    subgraph handheld["Handheld screen color space"]
+        raw["Input: Raw RGB"] -->|"1. Source EOTF"| linear["Linear RGB"]
+        linear -->|"2. RGB to XYZ"| xyz["CIE XYZ tristimulus values"]
+        xyz -->|"3. Add measured black XYZ"| withBlack["Handheld CIE XYZ tristimulus values"]
+    end
+
+    subgraph post["(Optional) Post processing"]
+        mode{"4. Chromatic adaptation?"}
+        off["Keep XYZ unchanged"]
+        full["CIECAT16"]
+        partial["CIECAM16"]
+    end
+
+    subgraph framebuffer["Framebuffer colorspace"]
+        outputXYZ["CIE XYZ for output conversion"] -->|"5. XYZ to RGB"| outputLinear["Linear RGB"]
+        outputLinear -->|"6. Framebuffer OETF"| output["Output: Raw RGB"]
+    end
+
+    withBlack --> mode
+    mode -->|"OFF"| off
+    mode -->|"Full"| full
+    mode -->|"Partial"| partial
     full --> outputXYZ
-    off --> outputXYZ["CIE XYZ for output conversion"]
+    off --> outputXYZ
     partial --> outputXYZ
-    outputXYZ -->|"XYZ to framebuffer RGB"| outputLinear["5. Linear RGB (destination)"]
-    outputLinear -->|"Framebuffer OETF"| output["6. Encoded RGB for the destination framebuffer"]
 ```
 
 1. **Decode the source RGB:** Apply the source EOTF to convert encoded RGB values to linear RGB.
