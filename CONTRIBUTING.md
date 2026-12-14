@@ -132,11 +132,11 @@ The goal is to **measure the best possible scenario**, removing all the factors 
 
 ### Examples of "screen lottery"
 
-<img width="600" alt="chromatic adaptation" src="https://github.com/user-attachments/assets/5c68e899-6484-4fdb-a915-a40d6258efcb"/>
+<img width="600" alt="chromatic adaptation" src="res/contributing/screen-lottery-pica200.jpg"/>
 
 GameBoy Advance SP AGS-??? by Pica200 ([libretro post link](https://forums.libretro.com/t/real-gba-and-ds-phat-colors/1540/295))
 
-<img width="600" alt="chromatic adaptation" src="https://github.com/user-attachments/assets/94e169b0-469c-4f04-81e3-cea470034200"/>
+<img width="600" alt="chromatic adaptation" src="res/contributing/screen-lottery-mckimiaklopa.jpg"/>
 
 GameBoy Advance SP AGS-001 by mckimiaklopa ([libretro post link](https://forums.libretro.com/t/real-gba-and-ds-phat-colors/1540/271))
 
@@ -186,7 +186,7 @@ For emissive and transmissive displays, use the Complete or Standard preset to r
 
 <a name="figure-1"></a>
 
-![Ramps of 8, 16 and 32 patches. Starting at Black and measuring alternate patches selects 4, 8 and 16 patches respectively, but skips the final patch in every example. Measure that patch separately if it would otherwise be skipped.](res/ramp-patch-sampling.svg)
+![Ramps of 8, 16 and 32 patches. Starting at Black and measuring alternate patches selects 4, 8 and 16 patches respectively, but skips the final patch in every example. Measure that patch separately if it would otherwise be skipped.](res/contributing/ramp-patch-sampling.svg)
 
 **Figure 1.** These examples illustrate how measuring alternate patches from Black skips the final patch; they are not recommended sampling plans. In practice, measure as many patches as possible, ideally every patch in the ramp.
 
@@ -196,10 +196,10 @@ For emissive and transmissive displays, use the Complete or Standard preset to r
 #### Example (using HCFR software)
 
 R, G, B, Y, C, M, Black, White chromaticity coordinates (expressed as CIE xyY coordinates in this example):
-<img width="640" height="360" alt="Screenshot From 2025-09-03 16-44-40" src="https://github.com/user-attachments/assets/c5f60803-f372-4492-9f95-d2b5de59b2b2" />
+<img width="640" height="360" alt="Screenshot From 2025-09-03 16-44-40" src="res/contributing/hcfr-color-chromaticity.png" />
 
 Greyscale chromaticity coordinates (expressed as CIE xyY coordinates in this example):
-<img width="640" height="360" alt="Screenshot From 2025-09-03 16-44-50" src="https://github.com/user-attachments/assets/1f97ca9c-6f21-4f67-966b-7b58643b0e8f" />
+<img width="640" height="360" alt="Screenshot From 2025-09-03 16-44-50" src="res/contributing/hcfr-greyscale-chromaticity.png" />
 
 ## Measurements guide for reflective displays
 
@@ -222,9 +222,9 @@ In the setup shown below, the instrument illuminates the screen from one side at
 
 | Orientation | Greyscale luminance | Simulated output |
 | :-------------: | :-------------: | :-------------: |
-| <img height="300" alt="Bottom instrument orientation" src="https://github.com/user-attachments/assets/d502b5f0-93a0-4b27-afec-a8d1027aa46a" /> <br>**Bottom** | <img width="380" alt="Bottom greyscale luminance and gamma fit" src="res/gbc-orientation/bottom-luminance.svg" /> <br>Gamma ≈ **2.06** | <img width="300" alt="Game Boy Color simulation for the Bottom orientation" src="res/gbc-orientation/bottom-preview.png" /> |
-| <img height="300" alt="Mid instrument orientation" src="res/gbc-orientation/mid-setup.jpg" /> <br>**Mid** | <img width="380" alt="Mid greyscale luminance and gamma fit" src="res/gbc-orientation/mid-luminance.svg" /> <br>Gamma ≈ **0.90** | <img width="300" alt="Game Boy Color simulation for the Mid orientation" src="res/gbc-orientation/mid-preview.png" /> |
-| <img height="300" alt="Top instrument orientation" src="https://github.com/user-attachments/assets/343f0442-c373-4f5c-b929-e2e6d66c5caf" /> <br>**Top** | <img width="380" alt="Top greyscale luminance and gamma fit" src="res/gbc-orientation/top-luminance.svg" /> <br>Gamma ≈ **0.83** | <img width="300" alt="Game Boy Color simulation for the Top orientation" src="res/gbc-orientation/top-preview.png" /> |
+| <img height="300" alt="Bottom instrument orientation" src="res/contributing/gbc-orientation/bottom-setup.jpg" /> <br>**Bottom** | <img width="380" alt="Bottom greyscale luminance and gamma fit" src="res/contributing/gbc-orientation/bottom-luminance.svg" /> <br>Gamma ≈ **2.06** | <img width="300" alt="Game Boy Color simulation for the Bottom orientation" src="res/contributing/gbc-orientation/bottom-preview.png" /> |
+| <img height="300" alt="Mid instrument orientation" src="res/contributing/gbc-orientation/mid-setup.jpg" /> <br>**Mid** | <img width="380" alt="Mid greyscale luminance and gamma fit" src="res/contributing/gbc-orientation/mid-luminance.svg" /> <br>Gamma ≈ **0.90** | <img width="300" alt="Game Boy Color simulation for the Mid orientation" src="res/contributing/gbc-orientation/mid-preview.png" /> |
+| <img height="300" alt="Top instrument orientation" src="res/contributing/gbc-orientation/top-setup.jpg" /> <br>**Top** | <img width="380" alt="Top greyscale luminance and gamma fit" src="res/contributing/gbc-orientation/top-luminance.svg" /> <br>Gamma ≈ **0.83** | <img width="300" alt="Game Boy Color simulation for the Top orientation" src="res/contributing/gbc-orientation/top-preview.png" /> |
 
 **Table 1:** Game Boy Color orientation comparison using the [November 24, 2026 measurements](<./handhelds/Nintendo GBC/[2026-11-24][Pokefan531]/measurements>). For each orientation, gamma is estimated from the greyscale (white ramp) after subtracting the measured black level. The plots show the original readings. They are illustrative examples, not the final shader output.
 
@@ -321,7 +321,7 @@ By default, the XYZ values displayed by the software are calculated from the ref
 
 Here is an example of spectral reflectance data for a GBC greyscale measured with a ColorMunki Photo:
 
-<img height="400" alt="greyscale spectral reflectance" src="https://github.com/user-attachments/assets/827b1cf3-a9a2-46bc-a6e9-654a47c9f9ea" />
+<img height="400" alt="greyscale spectral reflectance" src="res/contributing/greyscale-spectral-reflectance.png" />
 
 ## XYZ additivity and gamma extraction
 
@@ -334,7 +334,7 @@ Here is an example of gamma extracted from greyscale measurements. The blue and 
 
 | Gamma graph  | Blue scale | Red scale |
 | ------------- | :-------------: | :-------------: |
-| <img width="1000" alt="linear fit" src="https://github.com/user-attachments/assets/89cc9ab2-1a6b-4192-be2c-f597a5e4c749" /> | <img width="328" height="256" alt="cyan" src="https://github.com/user-attachments/assets/b739748b-0892-4122-896b-79d51e62b4f5" /> | <img width="328" height="256" alt="magenta" src="https://github.com/user-attachments/assets/167fc69c-1e77-4b9b-9d74-12904180a934" /> |
+| <img width="1000" alt="linear fit" src="res/contributing/xyz-additivity-linear-fit.png" /> | <img width="328" height="256" alt="cyan" src="res/contributing/xyz-additivity-cyan.png" /> | <img width="328" height="256" alt="magenta" src="res/contributing/xyz-additivity-magenta.png" /> |
 
 ## Sources
 
