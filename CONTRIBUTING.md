@@ -215,14 +215,14 @@ Unlike emissive screens, reflective displays are seen using light from their sur
 - **Instrument calibration:** Calibration is essential for reliable measurements. Follow the calibration procedure in your instrument's manual before measuring. For example, the X-Rite ColorMunki Photo can be calibrated by turning its calibration wheel to the calibration position and taking a measurement.
 
 ### Instrument Orientation
-The direction of the light illuminating the screen matters: changing it can substantially change the measured spectrum and, in turn, the measured contrast.
+In a 45°/0° setup that illuminates the screen from one side, turning the instrument without moving the console changes where the light comes from. This can affect both the measured spectrum and the gamma curve. The Game Boy Color example below shows how the same screen can look washed out in one orientation but not the other.
 
-- **How to find a representative orientation:** Set up the console as you would normally view it, with light coming from its usual direction (for example, from above the screen, not below). Rotate the instrument so its built-in light illuminates the screen from that direction, and record its position. As a basic check, export the measured luminance (Y) data from the XYZ coordinates and plot it in a spreadsheet tool such as LibreOffice Calc, Excel or Google Sheets.
+**Measure the same patches in all three orientations: Top, Mid and Bottom.** Keep the three sets separate and label each with its orientation. Combining the three sets helps the project's RetroArch shaders reproduce how the original screen looks when ambient light comes from several directions at once.
 
 | Orientation | Measurements | Output |
 | :-------------: | :-------------: | :-------------: |
-| <img height="300" alt="20260508_223055" src="https://github.com/user-attachments/assets/d502b5f0-93a0-4b27-afec-a8d1027aa46a" /> | <img height="300" alt="low gamma" src="https://github.com/user-attachments/assets/6b5fc328-4e2a-4c31-8cbb-2ab6cddb23a2" /> <br>Very low gamma ==> washed out image | <img width="300" alt="low_gamma" src="https://github.com/user-attachments/assets/fcbe2790-f8d4-4997-9c03-b96da9a604a4" /> |
-| <img height="300" alt="20260508_223035" src="https://github.com/user-attachments/assets/343f0442-c373-4f5c-b929-e2e6d66c5caf" /> | <img height="300" alt="high gamma" src="https://github.com/user-attachments/assets/cacd7768-bc39-4cbd-a7cb-426c178987d7" /> <br>Normal gamma  | <img width="300" alt="std_gamma" src="https://github.com/user-attachments/assets/47017d20-1527-4501-8895-a83489999ed4" /> |
+| <img height="300" alt="Bottom instrument orientation" src="https://github.com/user-attachments/assets/d502b5f0-93a0-4b27-afec-a8d1027aa46a" /> <br>**Bottom** | <img height="300" alt="low gamma" src="https://github.com/user-attachments/assets/6b5fc328-4e2a-4c31-8cbb-2ab6cddb23a2" /> <br>Very low gamma ==> washed out image | <img width="300" alt="low_gamma" src="https://github.com/user-attachments/assets/fcbe2790-f8d4-4997-9c03-b96da9a604a4" /> |
+| <img height="300" alt="Top instrument orientation" src="https://github.com/user-attachments/assets/343f0442-c373-4f5c-b929-e2e6d66c5caf" /> <br>**Top** | <img height="300" alt="high gamma" src="https://github.com/user-attachments/assets/cacd7768-bc39-4cbd-a7cb-426c178987d7" /> <br>Normal gamma  | <img width="300" alt="std_gamma" src="https://github.com/user-attachments/assets/47017d20-1527-4501-8895-a83489999ed4" /> |
 
 
 
