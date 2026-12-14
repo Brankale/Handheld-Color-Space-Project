@@ -215,17 +215,18 @@ Unlike emissive screens, reflective displays are seen using light from their sur
 - **Instrument calibration:** Calibration is essential for reliable measurements. Follow the calibration procedure in your instrument's manual before measuring. For example, the X-Rite ColorMunki Photo can be calibrated by turning its calibration wheel to the calibration position and taking a measurement.
 
 ### Instrument Orientation
-In a 45°/0° setup that illuminates the screen from one side, turning the instrument without moving the console changes where the light comes from. This can affect both the measured spectrum and the gamma curve. The Game Boy Color example below shows how the same screen can look washed out in one orientation but not the other.
+In the setup shown below, the instrument illuminates the screen from one side at 45° from the line perpendicular to the screen and measures the reflected light straight on (0°). This is called a 45°/0° measurement geometry. Rotating the instrument over the screen without moving the console changes which side the light comes from, but the illumination and measurement angles stay the same. Changing the light direction can affect both the measured spectrum and the gamma curve. The Game Boy Color example below compares all three orientations using the same game screenshot.
 
-**Measure the same patches in all three orientations: Top, Mid and Bottom.** Keep the three sets separate and label each with its orientation. Combining the three sets helps the project's RetroArch shaders reproduce how the original screen looks when ambient light comes from several directions at once.
+> [!IMPORTANT]
+> **Measure the same patches in all three orientations: Top, Mid and Bottom.** Keep the three sets separate and label each with its orientation. Combining the three sets helps the project's RetroArch shaders reproduce how the original screen looks when ambient light comes from several directions at once.
 
-| Orientation | Measurements | Output |
+| Orientation | Greyscale luminance | Simulated output |
 | :-------------: | :-------------: | :-------------: |
-| <img height="300" alt="Bottom instrument orientation" src="https://github.com/user-attachments/assets/d502b5f0-93a0-4b27-afec-a8d1027aa46a" /> <br>**Bottom** | <img height="300" alt="low gamma" src="https://github.com/user-attachments/assets/6b5fc328-4e2a-4c31-8cbb-2ab6cddb23a2" /> <br>Very low gamma ==> washed out image | <img width="300" alt="low_gamma" src="https://github.com/user-attachments/assets/fcbe2790-f8d4-4997-9c03-b96da9a604a4" /> |
-| <img height="300" alt="Top instrument orientation" src="https://github.com/user-attachments/assets/343f0442-c373-4f5c-b929-e2e6d66c5caf" /> <br>**Top** | <img height="300" alt="high gamma" src="https://github.com/user-attachments/assets/cacd7768-bc39-4cbd-a7cb-426c178987d7" /> <br>Normal gamma  | <img width="300" alt="std_gamma" src="https://github.com/user-attachments/assets/47017d20-1527-4501-8895-a83489999ed4" /> |
+| <img height="300" alt="Bottom instrument orientation" src="https://github.com/user-attachments/assets/d502b5f0-93a0-4b27-afec-a8d1027aa46a" /> <br>**Bottom** | <img width="380" alt="Bottom greyscale luminance and gamma fit" src="res/gbc-orientation/bottom-luminance.svg" /> <br>Gamma ≈ **2.06** | <img width="300" alt="Game Boy Color simulation for the Bottom orientation" src="res/gbc-orientation/bottom-preview.png" /> |
+| <img height="300" alt="Mid instrument orientation" src="res/gbc-orientation/mid-setup.jpg" /> <br>**Mid** | <img width="380" alt="Mid greyscale luminance and gamma fit" src="res/gbc-orientation/mid-luminance.svg" /> <br>Gamma ≈ **0.90** | <img width="300" alt="Game Boy Color simulation for the Mid orientation" src="res/gbc-orientation/mid-preview.png" /> |
+| <img height="300" alt="Top instrument orientation" src="https://github.com/user-attachments/assets/343f0442-c373-4f5c-b929-e2e6d66c5caf" /> <br>**Top** | <img width="380" alt="Top greyscale luminance and gamma fit" src="res/gbc-orientation/top-luminance.svg" /> <br>Gamma ≈ **0.83** | <img width="300" alt="Game Boy Color simulation for the Top orientation" src="res/gbc-orientation/top-preview.png" /> |
 
-
-
+**Table 1:** Game Boy Color orientation comparison using the [November 24, 2026 measurements](<./handhelds/Nintendo GBC/[2026-11-24][Pokefan531]/measurements>). For each orientation, gamma is estimated from the greyscale (white ramp) after subtracting the measured black level. The plots show the original readings. They are illustrative examples, not the final shader output.
 
 
 
