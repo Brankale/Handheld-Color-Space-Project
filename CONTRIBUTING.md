@@ -167,16 +167,28 @@ To achieve reproducible and accurate measurements, you must:
 
 ### What to Measure
 
-To reproduce the display's color space, use one of the following presets according to the desired compromise between fidelity and measurement time:
+For emissive and transmissive displays, use the Complete or Standard preset to reproduce the display's color space:
 
-| Level | Measurements | Patches | Result and limitations |
-| ------------- | ------------- | :-------------: | ------------- |
-| ⭐ **Complete** | CIE XYZ coordinates for the full Red, Green, Blue, Yellow, Cyan, Magenta and Greyscale ramps. | 7N = 224 | Provides direct measurements of all primary, secondary and greyscale response curves. |
-| 🟢 **Standard** (**Recommended**) | CIE XYZ coordinates for the full Red, Green and Blue ramps, plus Black, White, Yellow, Cyan and Magenta. | 3N + 5 = 101 | Produces results that are practically equivalent to the Complete preset for emissive and transmissive displays, with substantially fewer measurements. |
-| 🟡 **Bare minimum** | CIE XYZ coordinates for the full Greyscale ramp, plus Red, Green, Blue, Yellow, Cyan and Magenta. | N + 6 = 38 | The primary gamma curves must be calculated rather than measured directly and may be slightly less accurate because measurement errors can be amplified by the mathematical extraction steps. |
+| Level | Measurements | Result and limitations |
+| ------------- | ------------- | ------------- |
+| ⭐ **Complete** | <ul><li>Three full primary ramps: Red, Green and Blue.</li><li>Three full secondary ramps: Yellow, Cyan and Magenta.</li><li>Full Greyscale ramp.</li></ul> | Directly measures all primary, secondary and greyscale response curves. |
+| 🟢 **Standard** (**Recommended**) | <ul><li>Three full primary ramps: Red, Green and Blue.</li><li>Full Greyscale ramp, including Black and White.</li><li>Peak secondary patches only: Yellow, Cyan and Magenta.</li></ul> | The Greyscale ramp serves as a check on the primary ramps and, if needed, can help reconstruct the gamma response at the darkest patches, typically in the Blue ramp. |
+| 🔴 **Insufficient** | <ul><li>Full Greyscale ramp.</li><li>Peak primary and secondary patches only, without their ramps.</li></ul> | The primary gamma curves would have to be inferred from the Greyscale ramp and peak primaries. Tests on reflective displays found this approach unreliable. Although it may produce smaller errors on emissive and transmissive displays, this project requires direct measurements of the primary ramps rather than relying on these estimates. |
 
-> [!NOTE]
-> The counts assume a 5-bit signal depth: $N = 2^5 = 32$ levels per full ramp. For a bit depth $b$, use $N = 2^b$. For emissive and transmissive displays, is not necessary to measure more than 32 patches per ramp even if the native signal depth is higher because the intermediate values can be interpolated without loss of accuracy. 
+> [!IMPORTANT]
+> **Always measure both endpoints.** For every primary or secondary color ramp, measure Black and the peak of that color. For the Greyscale ramp, the endpoints are Black and White. Measuring every other patch starting at Black can skip the upper endpoint (see [Figure 1](#figure-1)).
+
+> [!IMPORTANT]
+> **Minimum for 6-bit or higher displays:** Measure at least 33 patches per required ramp: 32 patches including Black, plus the peak patch (White for Greyscale). Whenever practical, measure every patch. For ramps with many levels, measuring roughly half can save time, provided you still meet this minimum.
+
+> [!IMPORTANT]
+> **Document any partial sampling.** If you do not measure every patch in a ramp, list the input levels you measured for that ramp.
+
+<a name="figure-1"></a>
+
+![Ramps of 8, 16 and 32 patches. Starting at Black and measuring alternate patches selects 4, 8 and 16 patches respectively, but skips the final patch in every example. Measure that patch separately if it would otherwise be skipped.](res/ramp-patch-sampling.svg)
+
+**Figure 1.** These examples illustrate how measuring alternate patches from Black skips the final patch; they are not recommended sampling plans. In practice, measure as many patches as possible, ideally every patch in the ramp.
 
 > [!NOTE]
 > If the handheld has multiple screens (e.g., Nintendo DS family), **measure both top and bottom panels**.
@@ -311,7 +323,7 @@ Here is an example of spectral reflectance data for a GBC greyscale measured wit
 
 ## XYZ additivity and gamma extraction
 
-To accurately derive the gamma curves of a reflective display, measurements of RGBCMYK ramps are necessary. Using the Greyscale ramp plus primary measurements, as for emissive displays, is not possible for the following reasons:
+Measure the primary ramps directly to derive the gamma curves of a reflective display. The project recommends measuring the secondary ramps as well for validation. Inferring the primary gamma curves from the Greyscale ramp and peak primaries alone is unreliable for reflective displays for the following reasons:
 
 1. **Lack of XYZ Additivity:** In typical emissive or transmissive panels (such as standard TN or TFT LCDs), mixed colors can be predicted from the black-corrected primary measurements. For example, $`(XYZ_W - XYZ_K) ≃ (XYZ_R - XYZ_K) + (XYZ_G - XYZ_K) + (XYZ_B - XYZ_K)`$ and $`(XYZ_Y - XYZ_K) ≃ (XYZ_R - XYZ_K) + (XYZ_G - XYZ_K)`$; the same relations can be tested using spectral power distributions. This additivity makes it mathematically possible to estimate the primary (R, G, B) gamma curves from the Greyscale ramp and the primary measurements. On all reflective consoles tested so far, however, this additive model breaks down. The final reflected color strongly depends on how the physical liquid crystal layers interact with the illumination, meaning mixed colors (Yellow, Cyan, Magenta) and the individual gamma curves cannot be accurately predicted from the Greyscale ramp and peak primary measurements alone.
 2. **Low Luminance Noise:** Spectrophotometers can struggle to measure dark patches accurately, leading to sensor noise at low signal levels. Because gamma extraction is highly sensitive to these errors, even minor measurement deviations can produce large distortions in the calculated curves.
