@@ -45,7 +45,7 @@ Each display measurement is translated into a dedicated **RetroArch shader**, de
 
 # Handhelds status report
 
-Detailed notes about individual consoles and their screen measurements are available in [handhelds/README.md](handhelds/README.md).
+Detailed notes about individual consoles and their screen measurements are available in the console-specific READMEs under [handhelds/](handhelds/).
 
 **Screen data status legend**:
 - 🔴: No screen data available

@@ -43,7 +43,7 @@ All dimensions are in millimetres (`mm`). `Unknown` means that no verified value
 | PlayStation Vita | Unknown | Unknown | Unknown | Unknown | Unknown |
 | PlayStation Vita Slim | Unknown | Unknown | Unknown | Unknown | Unknown |
 
-## Terminology
+## Glossary
 
 - **Subpixel layout**: arrangement of the red, green, and blue subpixels, such as RGB stripe or BGR stripe.
 - **Pixel pitch**: centre-to-centre distance between adjacent pixels.
