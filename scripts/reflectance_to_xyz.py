@@ -28,6 +28,7 @@ all illuminants in colour.SDS_ILLUMINANTS, using their exact library names.
     {
       "ramp": "Greyscale",
       "sample": [0, 1, 2],
+      "wavelengthRangesNm": [[410, 510], [560, 730]],
       "results": [
         {
           "cmf": "CIE 1931 2 Degree Standard Observer",
@@ -38,6 +39,9 @@ all illuminants in colour.SDS_ILLUMINANTS, using their exact library names.
         }
       ]
     }
+
+The wavelengthRangesNm field lists the inclusive first and last sampled
+wavelengths of each consecutive run not excluded by --ignore, in nanometers.
 
 Only one observer/illuminant pair is shown here. The sample vector lists
 zero-based indices in the order of the input spectra, not digital patch
@@ -254,6 +258,16 @@ def build_valid_mask(wavelengths: np.ndarray, ignore_ranges: list) -> np.ndarray
     return mask
 
 
+def retained_wavelength_ranges(
+    wavelengths: np.ndarray, valid_mask: np.ndarray
+) -> list[tuple[float, float]]:
+    """Return the inclusive endpoints of each consecutive retained run."""
+    boundaries = np.flatnonzero(np.diff(valid_mask, prepend=False, append=False))
+    starts = wavelengths[boundaries[::2]].tolist()
+    ends = wavelengths[boundaries[1::2] - 1].tolist()
+    return list(zip(starts, ends))
+
+
 # ---------------------------------------------------------------------------
 # Ignore-range processing
 # ---------------------------------------------------------------------------
@@ -341,7 +355,13 @@ def write_stdout(
         print()
 
 
-def write_json(path: str, ramp: str, sample_count: int, results: XYZResults) -> None:
+def write_json(
+    path: str,
+    ramp: str,
+    sample_count: int,
+    wavelength_ranges: list[tuple[float, float]],
+    results: XYZResults,
+) -> None:
     records = []
     for (cmf_name, ill_name), values in results.items():
         fields = {
@@ -358,10 +378,12 @@ def write_json(path: str, ramp: str, sample_count: int, results: XYZResults) -> 
         )
         records.append(f"    {{\n{field_lines}\n    }}")
     result_lines = ",\n".join(records)
+    rounded_ranges = [[round(start, 3), round(end, 3)] for start, end in wavelength_ranges]
     document = (
         "{\n"
         f'  "ramp": {json.dumps(ramp)},\n'
         f'  "sample": {json.dumps(list(range(sample_count)))},\n'
+        f'  "wavelengthRangesNm": {json.dumps(rounded_ranges, allow_nan=False)},\n'
         f'  "results": [\n{result_lines}\n  ]\n'
         "}\n"
     )
@@ -403,24 +425,25 @@ def main() -> None:
     wavelengths = np.linspace(range_start, range_end, expected_count)
     xyz_method = _xyz_conversion_method(step)
 
-    ignored_wavelengths: list[float] = []
-    if args.ignore:
-        try:
-            ignore_ranges = parse_ignore_ranges(args.ignore)
-        except ValueError as exc:
-            print(f"ERROR: {exc}", file=sys.stderr)
-            sys.exit(1)
+    try:
+        ignore_ranges = parse_ignore_ranges(args.ignore or [])
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        sys.exit(1)
 
-        valid_mask = build_valid_mask(wavelengths, ignore_ranges)
-        ignored_wavelengths = wavelengths[~valid_mask].tolist()
-        if ignored_wavelengths:
-            samples = [zero_ignored_ranges(sample, valid_mask) for sample in samples]
-        else:
-            print(
-                "WARNING: --ignore ranges do not overlap with any wavelength in the data. "
-                "No wavelengths will be set to zero.",
-                file=sys.stderr,
-            )
+    valid_mask = build_valid_mask(wavelengths, ignore_ranges)
+    if not valid_mask.any():
+        print("ERROR: --ignore excludes all sampled wavelengths.", file=sys.stderr)
+        sys.exit(1)
+    ignored_wavelengths = wavelengths[~valid_mask].tolist()
+    if ignored_wavelengths:
+        samples = [zero_ignored_ranges(sample, valid_mask) for sample in samples]
+    elif ignore_ranges:
+        print(
+            "WARNING: --ignore ranges do not overlap with any wavelength in the data. "
+            "No wavelengths will be set to zero.",
+            file=sys.stderr,
+        )
 
     spectra = [
         colour.SpectralDistribution(dict(zip(wavelengths.tolist(), sample.tolist())))
@@ -440,8 +463,9 @@ def main() -> None:
     if args.output is None:
         write_stdout(results, args.wavelength_range, step, xyz_method)
     else:
+        wavelength_ranges = retained_wavelength_ranges(wavelengths, valid_mask)
         try:
-            write_json(args.output, RAMP_NAMES[args.ramp], len(samples), results)
+            write_json(args.output, RAMP_NAMES[args.ramp], len(samples), wavelength_ranges, results)
         except OSError as exc:
             print(f"ERROR writing output file: {exc}", file=sys.stderr)
             sys.exit(1)
